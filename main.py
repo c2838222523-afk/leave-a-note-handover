@@ -7,6 +7,7 @@ Verified locally: output is byte-identical to the returned handover
 The note gave the Night Clerk the 38 euros, the bank transfer and the
 Friday deadline, so it did not have to guess; the work scored 86 out
 of 100 with the note and 60 without it.
+Revised after local check: entry text unchanged, guards tightened.
 """
 import os
 
@@ -18,6 +19,7 @@ def main():
     assert "38 euros" in HANDOVER and "62 out of 100" in HANDOVER
     assert "http" not in HANDOVER
     assert HANDOVER.endswith("code 849D76")
+    assert "Quiet Refund" in HANDOVER and "Friday 17:00" in HANDOVER
     out = "/output/entry.txt"
     try:
         os.makedirs("/output", exist_ok=True)
